@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: paced-learn-app
+    container_name: paced-learn-app
+    restart: unless-stopped
+    working_dir: /var/www
+    volumes:
+      - ./:/var/www
+      - ./docker/php/local.ini:/usr/local/etc/php/conf.d/local.ini
+    networks:
+      - paced-learn-network
+    depends_on:
+      - db
+
+  webserver:
+    image: nginx:alpine
+    container_name: paced-learn-webserver
+    restart: unless-stopped
+    ports:
+      - "8000:80"
+    volumes:
+      - ./:/var/www
+      - ./docker/nginx/conf.d/:/etc/nginx/conf.d/
+    networks:
+      - paced-learn-network
+    depends_on:
+      - app
+
+  db:
+    image: postgres:15
+    container_name: paced-learn-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: paced_learn
+      POSTGRES_USER: paced_learn_user
+      POSTGRES_PASSWORD: paced_learn_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - paced-learn-network
+
+  redis:
+    image: redis:alpine
+    container_name: paced-learn-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    networks:
+      - paced-learn-network
+
+networks:
+  paced-learn-network:
+    driver: bridge
+
+volumes:
+  postgres_data:

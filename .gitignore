@@ -1,0 +1,35 @@
+# General
+.DS_Store
+*.log
+Thumbs.db
+
+# Laravel
+/bootstrap/cache/
+/node_modules/
+/public/build/
+/public/hot
+/public/storage
+/storage/*.key
+/storage/app/*.key
+/storage/framework/
+/vendor/
+.env
+.env.backup
+.env.production
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+npm-debug.log
+yarn-error.log
+/storage/pail
+
+# IDEs and tools
+.phpactor.json
+/.fleet
+/.idea
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+/auth.json
+.composer/cache
